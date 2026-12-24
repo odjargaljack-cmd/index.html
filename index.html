@@ -149,7 +149,6 @@
     pointer-events: auto;
   }
 
-  /* Дээд жижиг удирдлага */
   .topbar {
     position: sticky;
     top: 0;
@@ -158,7 +157,7 @@
     align-items: center;
     justify-content: space-between;
     padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px;
-    background: rgba(18, 4, 10, 0.65);
+    background: rgba(18, 4, 10, 0.7);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -181,14 +180,14 @@
   .btn-pill:active { transform: scale(0.96); }
 
   .wrap {
-    max-width: 680px;
+    max-width: 780px;
     margin: 0 auto;
-    padding: 28px 20px calc(env(safe-area-inset-bottom, 0px) + 56px);
+    padding: 28px 18px calc(env(safe-area-inset-bottom, 0px) + 56px);
   }
 
   .hero-note {
     text-align: center;
-    margin: 8px 0 36px;
+    margin: 8px 0 34px;
   }
   .hero-note .badge {
     display: inline-block;
@@ -208,50 +207,63 @@
     font-weight: 400;
     color: var(--rose);
     margin: 0 0 10px;
-    letter-spacing: 0.01em;
   }
   .hero-note p {
     margin: 0 auto;
-    max-width: 480px;
+    max-width: 500px;
     color: #ded6db;
     font-size: 16px;
     line-height: 1.65;
   }
 
-  /* ===== Polaroid зураг ===== */
-  .polaroid-stage {
-    display: flex;
-    justify-content: center;
-    margin: 18px 0 46px;
+  /* ===== Polaroid үндсэн зураг + цомог (9 зураг) ===== */
+  .polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 18px;
+    margin: 22px 0 46px;
+    align-items: start;
+  }
+  @media (max-width: 700px) {
+    .polaroid-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 14px;
+    }
+  }
+  @media (max-width: 400px) {
+    .polaroid-grid {
+      grid-template-columns: 1fr;
+    }
   }
   .polaroid {
     position: relative;
-    width: min(320px, 86vw);
     background: var(--cream);
     color: #2b2226;
-    padding: 14px 14px 22px;
-    border-radius: 6px;
-    box-shadow:
-      0 22px 48px rgba(0, 0, 0, 0.55),
-      0 2px 8px rgba(0, 0, 0, 0.35);
-    transform: rotate(-2.2deg);
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    padding: 10px 10px 16px;
+    border-radius: 5px;
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
+  .polaroid:nth-child(odd) { transform: rotate(-2.1deg); }
+  .polaroid:nth-child(even) { transform: rotate(2deg); }
+  .polaroid:nth-child(3n) { transform: rotate(-0.8deg); }
   .polaroid:hover {
-    transform: rotate(0deg) translateY(-4px);
-    box-shadow: 0 28px 56px rgba(0, 0, 0, 0.65);
+    transform: rotate(0deg) translateY(-5px) scale(1.02);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+    z-index: 2;
   }
   .tape {
     position: absolute;
-    top: -12px;
+    top: -10px;
     left: 50%;
-    transform: translateX(-50%) rotate(2deg);
-    width: 96px;
-    height: 24px;
-    background: rgba(255, 244, 214, 0.65);
+    transform: translateX(-50%) rotate(1.5deg);
+    width: 64px;
+    height: 18px;
+    background: rgba(255, 244, 214, 0.68);
     border-left: 1px dashed rgba(150, 130, 100, 0.25);
     border-right: 1px dashed rgba(150, 130, 100, 0.25);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
   }
   .photo-frame {
     position: relative;
@@ -270,63 +282,65 @@
     object-fit: cover;
     display: block;
   }
-  .photo-placeholder {
+  .ph-missing {
     text-align: center;
-    padding: 20px;
+    padding: 12px;
     color: #f3dce2;
     font-family: system-ui, -apple-system, sans-serif;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-  .photo-placeholder .icon { font-size: 36px; }
-  .photo-placeholder p {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.5;
-    opacity: 0.9;
-  }
-  .photo-upload-btn {
-    margin-top: 4px;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    background: rgba(255, 255, 255, 0.14);
-    color: #fff;
-    font: 12px/1 system-ui, -apple-system, sans-serif;
-    padding: 9px 14px;
-    border-radius: 999px;
-    cursor: pointer;
-  }
-  .photo-upload-btn:hover { background: rgba(255, 255, 255, 0.24); }
-  .photo-change {
-    position: absolute;
-    right: 8px;
-    bottom: 8px;
-    border: none;
-    background: rgba(18, 4, 10, 0.65);
-    color: #fff;
-    font: 11px/1 system-ui, -apple-system, sans-serif;
-    padding: 7px 10px;
-    border-radius: 999px;
-    cursor: pointer;
-    backdrop-filter: blur(6px);
+    font-size: 12px;
+    line-height: 1.45;
   }
   .polaroid-caption {
-    margin-top: 14px;
+    margin-top: 10px;
     text-align: center;
-  }
-  .polaroid-caption .title {
     font-family: Georgia, serif;
     font-style: italic;
-    font-size: 19px;
-    color: #2b1d22;
-    margin: 0;
+    font-size: 13.5px;
+    color: #3a272e;
+    line-height: 1.3;
   }
-  .polaroid-caption .sub {
-    font-family: system-ui, -apple-system, sans-serif;
-    font-size: 12px;
-    color: #77666d;
-    margin: 4px 0 0;
+
+  /* ===== Lightbox (Зураг томруулж үзэх) ===== */
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 2, 6, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 20px;
+  }
+  #lightbox.open { display: flex; }
+  .lb-card {
+    background: var(--cream);
+    color: #2b1d22;
+    padding: 14px 14px 20px;
+    border-radius: 6px;
+    max-width: min(440px, 92vw);
+    width: 100%;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.7);
+    text-align: center;
+  }
+  .lb-card img {
+    width: 100%;
+    max-height: 62vh;
+    object-fit: cover;
+    border-radius: 2px;
+    display: block;
+    background: #230912;
+  }
+  .lb-cap {
+    margin: 12px 0 0;
+    font-style: italic;
+    font-size: 16px;
+  }
+  .lb-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
   }
 
   /* ===== Хэсэг тус бүр ===== */
@@ -346,7 +360,6 @@
     background: linear-gradient(90deg, rgba(255, 107, 120, 0.45), transparent);
   }
 
-  /* 3 жилийн цаг хугацааны зураас */
   .timeline {
     position: relative;
     padding-left: 26px;
@@ -403,7 +416,6 @@
     color: #d7cfd3;
   }
 
-  /* Инээд ба хэцүү үе */
   .duo-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -436,7 +448,6 @@
     color: #d7cfd3;
   }
 
-  /* Төгсгөлийн хэсэг */
   .ending {
     margin-top: 48px;
     text-align: center;
@@ -478,7 +489,6 @@
     margin-bottom: 22px;
   }
 
-  /* Зүрхэн ширхэг хөвөх */
   .float-hearts {
     position: fixed;
     inset: 0;
@@ -526,26 +536,9 @@
       <p>Цаг хугацаа хурдан өнгөрсөн ч чамтай хамт өнгөрүүлсэн өдөр бүр хамгийн нандин дурсамж болж үлдлээ.</p>
     </div>
 
-    <!-- 📸 Дунд хэсэг: Polaroid зураг -->
-    <div class="polaroid-stage">
-      <figure class="polaroid">
-        <div class="tape" aria-hidden="true"></div>
-        <div class="photo-frame">
-          <img id="pairPhoto" alt="Бидний хамт авахуулсан зураг" style="display:none">
-          <div class="photo-placeholder" id="photoFallback">
-            <span class="icon">📸</span>
-            <p>Энд <strong>photo.jpg</strong> зураг орно,<br>эсвэл доорх товчоор зургаа сонгоорой.</p>
-            <button type="button" class="photo-upload-btn" id="pickPhotoBtn">Зураг сонгох</button>
-          </div>
-          <button type="button" class="photo-change" id="changePhotoBtn" hidden>Зураг солих</button>
-          <input type="file" id="photoInput" accept="image/*" hidden>
-        </div>
-        <figcaption class="polaroid-caption">
-          <p class="title">Чи бид хоёр</p>
-          <p class="sub">Хамтдаа өнгөрүүлсэн 3 жил ✨</p>
-        </figcaption>
-      </figure>
-    </div>
+    <!-- 📸 Дунд хэсэг: 9 ширхэг Polaroid зураг -->
+    <h2 class="section-title">📸 Бидний дурсамжийн Polaroid зургууд</h2>
+    <div class="polaroid-grid" id="polaroidGrid"></div>
 
     <!-- ✨ Хамтдаа өнгөрүүлсэн 3 жилийн дурсамж -->
     <h2 class="section-title">✨ Хамтдаа өнгөрүүлсэн 3 жил</h2>
@@ -592,6 +585,19 @@
     </section>
   </main>
 </section>
+
+<!-- Зураг томруулж үзэх цонх -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Томруулсан зураг">
+  <div class="lb-card">
+    <img id="lbImg" alt="">
+    <p class="lb-cap" id="lbCap"></p>
+  </div>
+  <div class="lb-controls">
+    <button type="button" class="btn-pill" id="lbPrev">← Өмнөх</button>
+    <button type="button" class="btn-pill" id="lbClose">Хаах ✕</button>
+    <button type="button" class="btn-pill" id="lbNext">Дараах →</button>
+  </div>
+</div>
 
 <div class="float-hearts" id="heartsLayer" aria-hidden="true"></div>
 
@@ -738,7 +744,67 @@ function frame(now) {
 }
 requestAnimationFrame(frame);
 
-// ===== Хуудас шилжих, дуу болон Polaroid зураг =====
+// ===== 9 ширхэг Polaroid зураг =====
+const photos = [
+  { file: 'image_01.jpeg', cap: 'Бидний дурсамж #1' },
+  { file: 'image_02.jpeg', cap: 'Инээмсэглэлээр дүүрэн мөч' },
+  { file: 'image_03.jpeg', cap: 'Хамтдаа байсан өдөр' },
+  { file: 'image_05.jpeg', cap: 'Нандин агшин' },
+  { file: 'image_06.jpeg', cap: 'Хамтын аялал, инээд' },
+  { file: 'image_07.jpeg', cap: 'Сэтгэлд үлдсэн өдөр' },
+  { file: 'image_08.jpeg', cap: 'Дэлгэрдалай ❤️' },
+  { file: 'image_09.jpeg', cap: '3 жилийн гэгээн дурсамж' },
+  { file: 'image_10.jpeg', cap: 'Үргэлж хамтдаа' }
+];
+
+const grid = document.getElementById('polaroidGrid');
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCap = document.getElementById('lbCap');
+let lbIndex = 0;
+
+function openLightbox(idx) {
+  lbIndex = (idx + photos.length) % photos.length;
+  lbImg.src = photos[lbIndex].file;
+  lbImg.alt = photos[lbIndex].cap;
+  lbCap.textContent = photos[lbIndex].cap;
+  lightbox.classList.add('open');
+}
+
+photos.forEach((item, idx) => {
+  const fig = document.createElement('figure');
+  fig.className = 'polaroid';
+  fig.innerHTML =
+    '<div class="tape" aria-hidden="true"></div>' +
+    '<div class="photo-frame"></div>' +
+    '<figcaption class="polaroid-caption">' + item.cap + '</figcaption>';
+
+  const frameBox = fig.querySelector('.photo-frame');
+  const fallback = document.createElement('div');
+  fallback.className = 'ph-missing';
+  fallback.innerHTML = '📸<br>' + item.file;
+  frameBox.appendChild(fallback);
+
+  const img = new Image();
+  img.alt = item.cap;
+  img.onload = () => {
+    fallback.remove();
+    frameBox.appendChild(img);
+  };
+  img.src = item.file;
+
+  fig.addEventListener('click', () => openLightbox(idx));
+  grid.appendChild(fig);
+});
+
+document.getElementById('lbClose').addEventListener('click', () => lightbox.classList.remove('open'));
+document.getElementById('lbPrev').addEventListener('click', () => openLightbox(lbIndex - 1));
+document.getElementById('lbNext').addEventListener('click', () => openLightbox(lbIndex + 1));
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) lightbox.classList.remove('open');
+});
+
+// ===== Хуудас шилжих ба хөгжим =====
 const p1 = document.getElementById('p1');
 const p2 = document.getElementById('p2');
 const backBtn = document.getElementById('backBtn');
@@ -808,52 +874,6 @@ musicBtn.addEventListener('click', () => {
     updateMusicBtn();
   }
 });
-
-// Polaroid photo.jpg ачаалах эсвэл гараар сонгож үзэх
-const pairPhoto = document.getElementById('pairPhoto');
-const photoFallback = document.getElementById('photoFallback');
-const pickPhotoBtn = document.getElementById('pickPhotoBtn');
-const changePhotoBtn = document.getElementById('changePhotoBtn');
-const photoInput = document.getElementById('photoInput');
-
-function showFallback() {
-  pairPhoto.style.display = 'none';
-  photoFallback.style.display = 'flex';
-  changePhotoBtn.hidden = true;
-}
-
-function showPhoto(srcUrl) {
-  pairPhoto.src = srcUrl;
-  pairPhoto.style.display = 'block';
-  photoFallback.style.display = 'none';
-  changePhotoBtn.hidden = false;
-}
-
-pairPhoto.addEventListener('error', showFallback);
-pairPhoto.addEventListener('load', () => {
-  if (pairPhoto.naturalWidth > 0) {
-    photoFallback.style.display = 'none';
-    changePhotoBtn.hidden = false;
-  }
-});
-
-pickPhotoBtn.addEventListener('click', () => photoInput.click());
-changePhotoBtn.addEventListener('click', () => photoInput.click());
-
-photoInput.addEventListener('change', (e) => {
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    if (typeof reader.result === 'string') showPhoto(reader.result);
-  };
-  reader.readAsDataURL(file);
-});
-
-// Нэг хавтсанд байгаа photo.jpg-г автоматаар шалгаж ачаална
-const autoPhoto = new Image();
-autoPhoto.onload = () => showPhoto(autoPhoto.src);
-autoPhoto.src = 'photo.jpg';
 
 updateMusicBtn();
 </script>
