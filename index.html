@@ -53,6 +53,27 @@
     pointer-events: none;
     transform: scale(1.03);
   }
+  .music-fab {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    right: 16px;
+    z-index: 20;
+    appearance: none;
+    border: 1px solid rgba(255, 107, 120, 0.35);
+    background: rgba(18, 4, 10, 0.72);
+    color: var(--ink);
+    font: 13px/1 system-ui, -apple-system, sans-serif;
+    padding: 9px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .music-fab:hover { background: rgba(255, 107, 120, 0.2); }
+  .music-fab:active { transform: scale(0.95); }
+  .music-fab.hidden { display: none; }
+
   .lock-card {
     width: min(380px, 94vw);
     padding: 34px 26px 28px;
@@ -629,6 +650,8 @@
 </head>
 <body>
 
+<button type="button" class="music-fab" id="globalMusicBtn" aria-label="Дуу асаах/унтраах">🔇 Дуу асаах</button>
+
 <!-- ===== 1-р нүүр: Нууц үг хийж орох ===== -->
 <section id="p0" aria-label="Нууц үг оруулах">
   <form class="lock-card" id="lockForm" autocomplete="off">
@@ -748,10 +771,13 @@ let t0 = performance.now();
 let roseStarted = false;
 
 const musicBtn = document.getElementById('musicBtn');
+const globalMusicBtn = document.getElementById('globalMusicBtn');
 const heartsLayer = document.getElementById('heartsLayer');
 
 function updateMusicBtn() {
-  musicBtn.textContent = musicOn ? '🔊 Дуу тоглож байна' : '🔇 Дуу асаах';
+  const label = musicOn ? '🔊 Дуу тоглож байна' : '🔇 Дуу асаах';
+  musicBtn.textContent = label;
+  globalMusicBtn.textContent = musicOn ? '🔊' : '🔇 Дуу асаах';
 }
 
 function tryPlayMusic() {
@@ -1007,6 +1033,7 @@ function spawnHeart() {
 function openMemoryPage() {
   p1.classList.remove('open');
   p2.classList.add('open');
+  globalMusicBtn.classList.add('hidden');
   p2.scrollTop = 0;
   tryPlayMusic();
   if (!heartTimer) {
@@ -1018,6 +1045,7 @@ function openMemoryPage() {
 function backToRose() {
   p2.classList.remove('open');
   p1.classList.add('open');
+  globalMusicBtn.classList.remove('hidden');
   if (heartTimer) {
     clearInterval(heartTimer);
     heartTimer = null;
@@ -1028,7 +1056,8 @@ p1.addEventListener('click', openMemoryPage);
 document.getElementById('backBtn').addEventListener('click', backToRose);
 document.getElementById('backBottomBtn').addEventListener('click', backToRose);
 
-musicBtn.addEventListener('click', () => {
+function toggleMusic(e) {
+  if (e) e.stopPropagation();
   if (song.paused) {
     tryPlayMusic();
   } else {
@@ -1036,7 +1065,29 @@ musicBtn.addEventListener('click', () => {
     musicOn = false;
     updateMusicBtn();
   }
-});
+}
+
+musicBtn.addEventListener('click', toggleMusic);
+globalMusicBtn.addEventListener('click', toggleMusic);
+
+// 1-р нүүр нээгдэхэд шууд тоглуулахыг оролдоно
+tryPlayMusic();
+
+// Хэрэв хөтөч дууг автоматаар хаасан бол анхны даралт/бичих үед шууд тоглоно
+function unlockAudioOnce(e) {
+  if (e && e.target && (e.target === globalMusicBtn || e.target === musicBtn)) {
+    return;
+  }
+  if (song.paused && !musicOn) {
+    tryPlayMusic();
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
+    document.removeEventListener(ev, unlockAudioOnce)
+  );
+}
+['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
+  document.addEventListener(ev, unlockAudioOnce, { once: true })
+);
 
 updateMusicBtn();
 </script>
