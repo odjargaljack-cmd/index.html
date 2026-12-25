@@ -3,41 +3,1093 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Сарнайн баглаа</title>
+<title>Сарнайн баглаа — Дэлгэрдалайд</title>
 <style>
-:root{box-sizing:border-box;color-scheme:dark;--bg:#000;--panel:#17181c;--ink:#e8e8ea;--kw:#d9a25f;--rose:#ff6b78;--cream:#faf6f0;--card:rgba(255,255,255,.045);--line:rgba(255,107,120,.22)}
-*,*::before,*::after{box-sizing:inherit}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent}
-body{font-family:ui-monospace,Menlo,monospace;overflow:hidden}
-#p0{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 30% 20%,rgba(199,13,44,.26),transparent 45%),radial-gradient(circle at 75% 80%,rgba(255,107,120,.16),transparent 50%),linear-gradient(180deg,#0b0206,#16050d 55%,#070104);transition:opacity .75s,transform .75s}
-#p0.hidden{opacity:0;pointer-events:none;transform:scale(1.03)}
-.music-fab{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;z-index:20;appearance:none;border:1px solid rgba(255,107,120,.35);background:rgba(18,4,10,.72);color:var(--ink);font:13px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;backdrop-filter:blur(10px)}
-.music-fab.hidden{display:none}
-.lock-card{width:min(380px,94vw);padding:34px 26px 28px;border-radius:26px;text-align:center;background:rgba(255,255,255,.045);border:1px solid rgba(255,107,120,.28);box-shadow:0 24px 60px rgba(0,0,0,.65);backdrop-filter:blur(14px);font-family:Georgia,serif}
-.lock-card.shake{animation:shake .42s ease}
-@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
-.lock-icon{width:62px;height:62px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;background:radial-gradient(circle,rgba(255,107,120,.28),rgba(255,107,120,.06));border:1px solid rgba(255,107,120,.38)}
-.lock-card h1{margin:0 0 8px;font-size:28px;font-weight:400;color:var(--rose)}
-.lock-sub{margin:0 0 22px;font:14px/1.5 system-ui,sans-serif;color:#d7cfd3}
-.pw-wrap{position:relative;margin-bottom:14px}
-#pwInput{width:100%;padding:13px 44px 13px 16px;border-radius:14px;border:1px solid rgba(255,107,120,.35);background:rgba(0,0,0,.42);color:#fff;font:16px system-ui,sans-serif;text-align:center;letter-spacing:.14em;outline:none}
-#pwInput:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(255,107,120,.18)}
-.pw-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:none;color:#d9cfd4;font-size:16px;padding:6px 8px;cursor:pointer}
-.unlock-btn{width:100%;padding:13px 18px;border:none;border-radius:14px;background:linear-gradient(135deg,#ff6b78,#c70d2c);color:#fff;font:600 15px/1 system-ui,sans-serif;cursor:pointer}
-#pwError{min-height:20px;margin:12px 0 0;font:13px system-ui,sans-serif;color:#ff99a3}
-#p1{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:var(--bg);cursor:pointer;opacity:0;pointer-events:none;transform:scale(.97);transition:opacity .8s,transform .8s;z-index:2}
-#p1.open{opacity:1;pointer-events:auto;transform:scale(1)}
-canvas#c{flex:1;min-height:0;width:100%;max-width:600px}
-.ed{flex:none;width:calc(100% - 20px);max-width:580px;height:150px;background:var(--panel);border-radius:14px;margin-bottom:10px;overflow:hidden;font-size:13px;line-height:1.6}
-.bar{padding:6px 12px;border-bottom:1px solid #25262b;text-align:center;position:relative}
-.bar i{position:absolute;left:12px;top:11px;width:10px;height:10px;border-radius:50%;background:#ff5f57;box-shadow:16px 0 #febc2e,32px 0 #28c840}
-pre#code{margin:8px 12px;font:inherit;white-space:pre-wrap}pre#code b{color:var(--kw);font-weight:400}
-.m{font-family:Georgia,serif;text-align:center;max-width:560px;padding:0 20px}p.m{font-size:15px;line-height:1.55;margin:0 0 12px}
-.cue{color:#9b9b9b;font-size:12px;margin:2px 0 8px;animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
-#p2{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(circle at 20% 10%,rgba(199,13,44,.22),transparent 45%),radial-gradient(circle at 85% 70%,rgba(255,107,120,.14),transparent 50%),linear-gradient(180deg,#12040a,#1a0710 45%,#0e0308);font-family:Georgia,serif;opacity:0;pointer-events:none;transition:opacity .85s;z-index:3}
-#p2.open{opacity:1;pointer-events:auto}
-.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;background:rgba(18,4,10,.7);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
-.btn-pill{appearance:none;border:1px solid rgba(255,107,120,.35);background:rgba(255,255,255,.06);color:var(--ink);font:13px/1 system-ui,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer}
-.wrap{max-width:780px;margin:0 auto;padding:28px 18px calc(env(safe-area-inset-bottom,0px) + 56px)}
-.hero-note{text-
+  :root {
+    box-sizing: border-box;
+    color-scheme: dark;
+    --bg: #000000;
+    --panel: #17181c;
+    --ink: #e8e8ea;
+    --muted: #9a96a0;
+    --kw: #d9a25f;
+    --rose: #ff6b78;
+    --rose-deep: #c70d2c;
+    --cream: #faf6f0;
+    --wine: #12040a;
+    --card: rgba(255, 255, 255, 0.045);
+    --line: rgba(255, 107, 120, 0.22);
+  }
+  *, *::before, *::after { box-sizing: inherit; }
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: ui-monospace, Menlo, monospace;
+    overflow: hidden;
+  }
+
+  /* ===== 1-р нүүр: Нууц үгийн дэлгэц (#p0) ===== */
+  #p0 {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(199, 13, 44, 0.26), transparent 45%),
+      radial-gradient(circle at 75% 80%, rgba(255, 107, 120, 0.16), transparent 50%),
+      linear-gradient(180deg, #0b0206 0%, #16050d 55%, #070104 100%);
+    transition: opacity 0.75s ease, transform 0.75s ease;
+  }
+  #p0.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.03);
+  }
+  .music-fab {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 14px);
+    right: 16px;
+    z-index: 20;
+    appearance: none;
+    border: 1px solid rgba(255, 107, 120, 0.35);
+    background: rgba(18, 4, 10, 0.72);
+    color: var(--ink);
+    font: 13px/1 system-ui, -apple-system, sans-serif;
+    padding: 9px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .music-fab:hover { background: rgba(255, 107, 120, 0.2); }
+  .music-fab:active { transform: scale(0.95); }
+  .music-fab.hidden { display: none; }
+
+  .lock-card {
+    width: min(380px, 94vw);
+    padding: 34px 26px 28px;
+    border-radius: 26px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 107, 120, 0.28);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  .lock-card.shake {
+    animation: shake 0.42s ease;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+  }
+  .lock-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    background: radial-gradient(circle, rgba(255, 107, 120, 0.28), rgba(255, 107, 120, 0.06));
+    border: 1px solid rgba(255, 107, 120, 0.38);
+    box-shadow: 0 0 28px rgba(255, 107, 120, 0.25);
+  }
+  .lock-card h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--rose);
+  }
+  .lock-sub {
+    margin: 0 0 22px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #d7cfd3;
+  }
+  .pw-wrap {
+    position: relative;
+    margin-bottom: 14px;
+  }
+  #pwInput {
+    width: 100%;
+    padding: 13px 44px 13px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 107, 120, 0.35);
+    background: rgba(0, 0, 0, 0.42);
+    color: #fff;
+    font: 16px/1.2 system-ui, -apple-system, sans-serif;
+    text-align: center;
+    letter-spacing: 0.14em;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  #pwInput:focus {
+    border-color: var(--rose);
+    box-shadow: 0 0 0 3px rgba(255, 107, 120, 0.18);
+  }
+  .pw-eye {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #d9cfd4;
+    font-size: 16px;
+    padding: 6px 8px;
+    cursor: pointer;
+  }
+  .unlock-btn {
+    width: 100%;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ff6b78, #c70d2c);
+    color: #fff;
+    font: 600 15px/1 system-ui, -apple-system, sans-serif;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(199, 13, 44, 0.35);
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+  .unlock-btn:hover { filter: brightness(1.06); }
+  .unlock-btn:active { transform: scale(0.98); }
+  #pwError {
+    min-height: 20px;
+    margin: 12px 0 0;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    color: #ff99a3;
+  }
+
+  /* ===== 2-р нүүр: 3D Сарнайн баглаа (#p1) ===== */
+  #p1 {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+    background: var(--bg);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.97);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    z-index: 2;
+  }
+  #p1.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+  canvas#c {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 600px;
+  }
+  .ed {
+    flex: none;
+    width: calc(100% - 20px);
+    max-width: 580px;
+    height: 150px;
+    background: var(--panel);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .bar {
+    padding: 6px 12px;
+    border-bottom: 1px solid #25262b;
+    text-align: center;
+    position: relative;
+  }
+  .bar i {
+    position: absolute;
+    left: 12px;
+    top: 11px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff5f57;
+    box-shadow: 16px 0 #febc2e, 32px 0 #28c840;
+  }
+  pre#code {
+    margin: 8px 12px;
+    font: inherit;
+    white-space: pre-wrap;
+  }
+  pre#code b {
+    color: var(--kw);
+    font-weight: 400;
+  }
+  .m {
+    font-family: Georgia, "Times New Roman", serif;
+    text-align: center;
+    max-width: 560px;
+    padding: 0 20px;
+  }
+  h1.m {
+    font-size: clamp(26px, 6vw, 32px);
+    font-weight: 400;
+    color: var(--rose);
+    margin: 12px 0 0;
+  }
+  p.m {
+    font-size: 15px;
+    line-height: 1.55;
+    margin: 0 0 12px;
+  }
+  .cue {
+    color: #9b9b9b;
+    font-size: 12px;
+    margin: 2px 0 8px;
+    letter-spacing: 0.02em;
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+
+  /* ===== 3-р нүүр: Polaroid зургууд ба дурсамж (#p2) ===== */
+  #p2 {
+    position: fixed;
+    inset: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(199, 13, 44, 0.22), transparent 45%),
+      radial-gradient(circle at 85% 70%, rgba(255, 107, 120, 0.14), transparent 50%),
+      linear-gradient(180deg, #12040a 0%, #1a0710 45%, #0e0308 100%);
+    font-family: Georgia, "Times New Roman", serif;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.85s ease;
+    z-index: 3;
+  }
+  #p2.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px;
+    background: rgba(18, 4, 10, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .btn-pill {
+    appearance: none;
+    border: 1px solid rgba(255, 107, 120, 0.35);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--ink);
+    font: 13px/1 system-ui, -apple-system, sans-serif;
+    padding: 9px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .btn-pill:hover { background: rgba(255, 107, 120, 0.18); }
+  .btn-pill:active { transform: scale(0.96); }
+
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 28px 18px calc(env(safe-area-inset-bottom, 0px) + 56px);
+  }
+
+  .hero-note {
+    text-align: center;
+    margin: 8px 0 34px;
+  }
+  .hero-note .badge {
+    display: inline-block;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rose);
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 107, 120, 0.35);
+    background: rgba(255, 107, 120, 0.08);
+    margin-bottom: 12px;
+  }
+  .hero-note h2 {
+    font-size: clamp(30px, 7vw, 42px);
+    font-weight: 400;
+    color: var(--rose);
+    margin: 0 0 10px;
+  }
+  .hero-note p {
+    margin: 0 auto;
+    max-width: 500px;
+    color: #ded6db;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  .polaroid-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px 18px;
+    margin: 22px 0 46px;
+    align-items: start;
+  }
+  @media (max-width: 700px) {
+    .polaroid-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 14px;
+    }
+  }
+  @media (max-width: 400px) {
+    .polaroid-grid { grid-template-columns: 1fr; }
+  }
+  .polaroid {
+    position: relative;
+    background: var(--cream);
+    color: #2b2226;
+    padding: 10px 10px 16px;
+    border-radius: 5px;
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .polaroid:nth-child(odd) { transform: rotate(-2.1deg); }
+  .polaroid:nth-child(even) { transform: rotate(2deg); }
+  .polaroid:nth-child(3n) { transform: rotate(-0.8deg); }
+  .polaroid:hover {
+    transform: rotate(0deg) translateY(-5px) scale(1.02);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+    z-index: 2;
+  }
+  .tape {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(1.5deg);
+    width: 64px;
+    height: 18px;
+    background: rgba(255, 244, 214, 0.68);
+    border-left: 1px dashed rgba(150, 130, 100, 0.25);
+    border-right: 1px dashed rgba(150, 130, 100, 0.25);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+  }
+  .photo-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background: linear-gradient(145deg, #2a1019, #491525 55%, #230912);
+    border-radius: 2px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .ph-missing {
+    text-align: center;
+    padding: 12px;
+    color: #f3dce2;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .polaroid-caption {
+    margin-top: 10px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13.5px;
+    color: #3a272e;
+    line-height: 1.3;
+  }
+
+  #lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 2, 6, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 20px;
+  }
+  #lightbox.open { display: flex; }
+  .lb-card {
+    background: var(--cream);
+    color: #2b1d22;
+    padding: 14px 14px 20px;
+    border-radius: 6px;
+    max-width: min(440px, 92vw);
+    width: 100%;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.7);
+    text-align: center;
+  }
+  .lb-card img {
+    width: 100%;
+    max-height: 62vh;
+    object-fit: cover;
+    border-radius: 2px;
+    display: block;
+    background: #230912;
+  }
+  .lb-cap {
+    margin: 12px 0 0;
+    font-style: italic;
+    font-size: 16px;
+  }
+  .lb-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: 400;
+    color: #ffe3e6;
+    margin: 40px 0 18px;
+  }
+  .section-title::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 107, 120, 0.45), transparent);
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--rose), rgba(255, 107, 120, 0.15));
+  }
+  .t-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px;
+    backdrop-filter: blur(8px);
+  }
+  .t-card::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 20px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--rose);
+    box-shadow: 0 0 0 4px rgba(255, 107, 120, 0.2), 0 0 14px rgba(255, 107, 120, 0.65);
+  }
+  .t-year {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin: 0 0 4px;
+  }
+  .t-card h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+    font-weight: 400;
+    color: #fff2f4;
+  }
+  .t-card p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #d7cfd3;
+  }
+
+  .duo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 560px) {
+    .duo-grid { grid-template-columns: 1fr; }
+  }
+  .mood-card {
+    background: linear-gradient(160deg, rgba(255, 107, 120, 0.1), rgba(255, 255, 255, 0.03));
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 18px;
+  }
+  .mood-card .emoji {
+    font-size: 24px;
+    margin-bottom: 8px;
+    display: inline-block;
+  }
+  .mood-card h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 400;
+    color: #fff2f4;
+  }
+  .mood-card p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: #d7cfd3;
+  }
+
+  .ending {
+    margin-top: 48px;
+    text-align: center;
+    padding: 36px 22px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 107, 120, 0.28);
+    background: radial-gradient(circle at 50% 0%, rgba(255, 107, 120, 0.2), rgba(255, 255, 255, 0.025) 70%);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.4);
+  }
+  .ending .heart {
+    font-size: 32px;
+    display: inline-block;
+    animation: beat 1.8s ease-in-out infinite;
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.16); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+  }
+  .ending h2 {
+    margin: 12px 0 10px;
+    font-size: clamp(24px, 5.5vw, 32px);
+    font-weight: 400;
+    line-height: 1.35;
+    color: #ffe3e7;
+  }
+  .ending p {
+    margin: 0 auto 22px;
+    max-width: 440px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #d9cfd4;
+  }
+  .sign {
+    font-style: italic;
+    color: var(--rose);
+    font-size: 16px;
+    margin-bottom: 22px;
+  }
+
+  .float-hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 4;
+  }
+  .fh {
+    position: absolute;
+    bottom: -24px;
+    font-size: 14px;
+    opacity: 0;
+    animation: rise linear forwards;
+  }
+  @keyframes rise {
+    0% { transform: translateY(0) scale(0.8); opacity: 0; }
+    15% { opacity: 0.7; }
+    85% { opacity: 0.5; }
+    100% { transform: translateY(-105vh) scale(1.15); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<button type="button" class="music-fab" id="globalMusicBtn" aria-label="Дуу асаах/унтраах">🔇 Дуу асаах</button>
+
+<!-- ===== 1-р нүүр: Нууц үг хийж орох ===== -->
+<section id="p0" aria-label="Нууц үг оруулах">
+  <form class="lock-card" id="lockForm" autocomplete="off">
+    <div class="lock-icon" aria-hidden="true">🔒</div>
+    <h1>Дэлгэрдалайд</h1>
+    <p class="lock-sub">Зөвхөн бид хоёрт зориулсан хуудас.<br>Үргэлжлүүлэхийн тулд нууц үгээ оруулаарай ❤️</p>
+    <div class="pw-wrap">
+      <input type="password" id="pwInput" placeholder="Нууц үг..." aria-label="Нууц үг">
+      <button type="button" class="pw-eye" id="togglePwBtn" aria-label="Нууц үг харах">👁</button>
+    </div>
+    <button type="submit" class="unlock-btn">Нээх ✨</button>
+    <p id="pwError" role="alert"></p>
+  </form>
+</section>
+
+<!-- ===== 2-р нүүр: 3D Сарнайн баглаа ===== -->
+<section id="p1" aria-label="Сарнайн баглаа">
+  <h1 class="m">Дэлгэрдалайд</h1>
+  <canvas id="c"></canvas>
+  <div class="cue">Дараагийн хэсэг рүү орох бол дэлгэц дээр дар 🎵</div>
+  <p class="m">Хамтдаа 3 жилийг өнгөрүүлсэн байна. Энэ хугацаанд муудаж сайндах үе байсныг хамтдаа даван туулжээ. Хайртай шүү ❤️</p>
+  <div class="ed"><div class="bar"><i></i>rose_day.py</div><pre id="code"></pre></div>
+</section>
+
+<!-- ===== 3-р нүүр: Зургууд ба дурсамж ===== -->
+<section id="p2" aria-label="Бидний 3 жилийн дурсамж">
+  <div class="topbar">
+    <button type="button" class="btn-pill" id="backBtn">← Сарнай руу</button>
+    <button type="button" class="btn-pill" id="musicBtn">🎵 Хөгжим</button>
+  </div>
+
+  <main class="wrap">
+    <div class="hero-note">
+      <div class="badge">3 ЖИЛ • БИДНИЙ ТҮҮХ</div>
+      <h2>Дэлгэрдалай ❤️</h2>
+      <p>Цаг хугацаа хурдан өнгөрсөн ч чамтай хамт өнгөрүүлсэн өдөр бүр хамгийн нандин дурсамж болж үлдлээ.</p>
+    </div>
+
+    <h2 class="section-title">📸 Бидний дурсамжийн Polaroid зургууд</h2>
+    <div class="polaroid-grid" id="polaroidGrid"></div>
+
+    <h2 class="section-title">✨ Хамтдаа өнгөрүүлсэн 3 жил</h2>
+    <div class="timeline">
+      <article class="t-card">
+        <p class="t-year">1 дэх жил</p>
+        <h3>Эхлэлийн догдлол</h3>
+        <p>Анхны яриа, ичимхий инээмсэглэл, хамт байх бүрдээ цагийг мартдаг байсан тэр сайхан өдрүүд бидний түүхийн хамгийн дулаан эхлэл байлаа.</p>
+      </article>
+      <article class="t-card">
+        <p class="t-year">2 дахь жил</p>
+        <h3>Бие биенээ илүү таньсан үе</h3>
+        <p>Зуршил, хүсэл мөрөөдөл, баяр гунигаа хуваалцаж, зүгээр л хажууд байхад ч амар амгаланг мэдэрдэг болсон үнэ цэнтэй жил.</p>
+      </article>
+      <article class="t-card">
+        <p class="t-year">3 дахь жил</p>
+        <h3>Улам бат бөх болсон хайр</h3>
+        <p>Илүү их ойлголцол, илүү их халамж, илүү олон хамтын дурсамжтайгаар өнөөдөр бид гурав дахь жилээ ийнхүү хамтдаа угтаж байна.</p>
+      </article>
+    </div>
+
+    <h2 class="section-title">💗 Инээд ба даван туулсан үеүд</h2>
+    <div class="duo-grid">
+      <article class="mood-card">
+        <span class="emoji" aria-hidden="true">😂</span>
+        <h3>Инээд, хөгжилтэй мөчүүд</h3>
+        <p>Шалтгаангүйгээр инээсэн оройнууд, жижигхэн зүйлд ч баярласан өдрүүд, бид хоёрын л ойлгодог тэр хөгжилтэй дурсамжууд миний хамгийн дуртай зүйл.</p>
+      </article>
+      <article class="mood-card">
+        <span class="emoji" aria-hidden="true">🤍</span>
+        <h3>Хэцүү үеэ давсан нь</h3>
+        <p>Муудаж сайндах, ойлголцохгүй үе олон байсан ч бие биеэсээ зугталгүй, бууж өгөлгүй, эцэст нь үргэлж нэг зүг рүү харж чадсанд чинь баярлалаа.</p>
+      </article>
+    </div>
+
+    <section class="ending">
+      <span class="heart" aria-hidden="true">❤️</span>
+      <h2>Дараагийн олон жилд ч бас хамтдаа байя.</h2>
+      <p>Өнгөрсөн гурван жилийн сайн, муу бүх мөчийн төлөө баярлалаа. Ирэх олон жил ч чамтайгаа хамт инээж, хамтдаа алхъя.</p>
+      <div class="sign">Хайртай шүү, Дэлгэрдалай</div>
+      <button type="button" class="btn-pill" id="backBottomBtn">🌹 Сарнай руу буцах</button>
+    </section>
+  </main>
+</section>
+
+<!-- Зураг томруулж үзэх цонх -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Томруулсан зураг">
+  <div class="lb-card">
+    <img id="lbImg" alt="">
+    <p class="lb-cap" id="lbCap"></p>
+  </div>
+  <div class="lb-controls">
+    <button type="button" class="btn-pill" id="lbPrev">← Өмнөх</button>
+    <button type="button" class="btn-pill" id="lbClose">Хаах ✕</button>
+    <button type="button" class="btn-pill" id="lbNext">Дараах →</button>
+  </div>
+</div>
+
+<div class="float-hearts" id="heartsLayer" aria-hidden="true"></div>
+
+<script>
+// ===== НУУЦ ҮГЭЭ ЭНД СОЛИОРОЙ =====
+const SECRET_CODE = '1224';
+
+const p0 = document.getElementById('p0');
+const p1 = document.getElementById('p1');
+const p2 = document.getElementById('p2');
+const lockForm = document.getElementById('lockForm');
+const pwInput = document.getElementById('pwInput');
+const pwError = document.getElementById('pwError');
+const togglePwBtn = document.getElementById('togglePwBtn');
+
+const song = new Audio('song.mp3');
+song.loop = true;
+let musicOn = false;
+let heartTimer = null;
+let t0 = performance.now();
+let roseStarted = false;
+
+const musicBtn = document.getElementById('musicBtn');
+const globalMusicBtn = document.getElementById('globalMusicBtn');
+const heartsLayer = document.getElementById('heartsLayer');
+
+function updateMusicBtn() {
+  const label = musicOn ? '🔊 Дуу тоглож байна' : '🔇 Дуу асаах';
+  musicBtn.textContent = label;
+  globalMusicBtn.textContent = musicOn ? '🔊' : '🔇 Дуу асаах';
+}
+
+function tryPlayMusic() {
+  song.play().then(() => {
+    musicOn = true;
+    updateMusicBtn();
+  }).catch(() => {
+    musicOn = false;
+    updateMusicBtn();
+  });
+}
+
+togglePwBtn.addEventListener('click', () => {
+  const isPw = pwInput.type === 'password';
+  pwInput.type = isPw ? 'text' : 'password';
+  togglePwBtn.textContent = isPw ? '🙈' : '👁';
+});
+
+lockForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const val = pwInput.value.trim();
+  if (val === SECRET_CODE) {
+    pwError.textContent = '';
+    p0.classList.add('hidden');
+    p1.classList.add('open');
+    t0 = performance.now();
+    if (!roseStarted) {
+      roseStarted = true;
+      requestAnimationFrame(frame);
+    }
+    tryPlayMusic();
+  } else {
+    pwError.textContent = 'Нууц үг буруу байна. Дахин оролдоод үзээрэй ❤️';
+    lockForm.classList.remove('shake');
+    void lockForm.offsetWidth;
+    lockForm.classList.add('shake');
+    pwInput.focus();
+  }
+});
+
+// ===== 2-р нүүр: 3D ASCII сарнайн баглаа =====
+const c = document.getElementById('c');
+const x = c.getContext('2d');
+const R = Math.random, TAU = 6.283;
+const P = [], sprites = {}, CH = '@#B8WM0o*+:';
+
+function sprite(col) {
+  const k = col + CH[R() * CH.length | 0];
+  if (!sprites[k]) {
+    const s = document.createElement('canvas');
+    s.width = s.height = 16;
+    const g = s.getContext('2d');
+    g.font = 'bold 15px monospace';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.fillStyle = col;
+    g.fillText(k.slice(-1), 8, 8);
+    sprites[k] = s;
+  }
+  return sprites[k];
+}
+
+function add(px, py, pz, col, size, delay) {
+  P.push({
+    x: px, y: py, z: pz,
+    s: sprite(col), size,
+    d: delay + R() * 0.8,
+    sx: (R() - 0.5) * 3, sy: (R() - 0.5) * 3, sz: (R() - 0.5) * 3
+  });
+}
+
+const reds = ['#e3163f', '#c70d2c', '#f0283a', '#b80f45', '#d91f24'];
+const N = 22;
+for (let i = 0; i < N; i++) {
+  const h = 1 - i / N * 0.72, a = i * 2.39996, r = Math.sqrt(1 - h * h);
+  const n = [Math.cos(a) * r, h, Math.sin(a) * r];
+  const u = [-Math.sin(a), 0, Math.cos(a)];
+  const v = [
+    n[1] * u[2] - n[2] * u[1],
+    n[2] * u[0] - n[0] * u[2],
+    n[0] * u[1] - n[1] * u[0]
+  ];
+  const base = reds[i % reds.length];
+  for (let j = 0; j < 330; j++) {
+    const q = j / 330, th = q * TAU * 4.5 + R() * 0.5, rr = 0.03 + q * 0.23 + (R() - 0.5) * 0.015;
+    const lift = 0.12 - q * q * 0.14, cu = Math.cos(th) * rr, cv = Math.sin(th) * rr;
+    const edge = (th / TAU * 1.6) % 1;
+    const col = edge < 0.22 ? '#ff6b78' : edge > 0.75 ? '#7d0620' : base;
+    const p = k => n[k] * (0.82 + lift) + u[k] * cu + v[k] * cv;
+    add(p(0) * 0.95, -p(1) * 0.72 + 0.02, p(2) * 0.95, col, 0.042, 1.2 + i * 0.04);
+  }
+}
+
+const silver = ['#fffaf0', '#d9d0c3', '#a99f93', '#efe6d8'];
+for (let i = 0; i < 3800; i++) {
+  const t = R(), a = R() * TAU, w = 0.12 + t * 0.9 + Math.sin(a * 7) * 0.04 * t;
+  add(Math.cos(a) * w, 0.82 - t * (0.95 + Math.sin(a * 5) * 0.07), Math.sin(a) * w, silver[R() * 4 | 0], 0.032, 0.2);
+}
+for (let i = 0; i < 900; i++) {
+  const t = R(), a = R() * TAU, w = 0.11 + t * 0.22 + Math.sin(a * 9) * 0.03;
+  add(Math.cos(a) * w, 0.86 + t * 0.3, Math.sin(a) * w, silver[R() * 4 | 0], 0.032, 0);
+}
+for (let i = 0; i < 350; i++) {
+  const a = R() * TAU;
+  add(Math.cos(a) * 0.15, 0.83 + R() * 0.05, Math.sin(a) * 0.15, '#b08a55', 0.035, 0.4);
+}
+
+const stars = Array.from({ length: 260 }, () => [R(), R(), R() ** 3 * 5 + 0.6, R() * TAU]);
+let W = 0, H = 0;
+
+function size() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  W = c.clientWidth || 300;
+  H = c.clientHeight || 300;
+  c.width = W * d;
+  c.height = H * d;
+  x.setTransform(d, 0, 0, d, 0, 0);
+}
+new ResizeObserver(size).observe(c);
+size();
+
+function glint(px, py, r, al) {
+  x.globalAlpha = al;
+  x.fillStyle = '#fff';
+  x.fillRect(px - r, py - 0.5, r * 2, 1);
+  x.fillRect(px - 0.5, py - r, 1, r * 2);
+  x.fillRect(px - 1, py - 1, 2, 2);
+}
+
+const src = [
+  'def bouquet(t):',
+  '    angle = turn(t)',
+  '    petals = unfold(t)',
+  '    roses = arrange(petals, angle, t)',
+  '    return starlight(roses, t)'
+].join('\n');
+const el = document.getElementById('code');
+
+function frame(now) {
+  const t = (now - t0) / 1000;
+  x.globalAlpha = 1;
+  x.fillStyle = '#000';
+  x.fillRect(0, 0, W, H);
+
+  for (const s of stars) {
+    glint(s[0] * W, s[1] * H, s[2], 0.25 + 0.6 * Math.abs(Math.sin(t * 1.3 + s[3])));
+  }
+
+  const ang = Math.sin(t * 0.45) * 0.9, ca = Math.cos(ang), sa = Math.sin(ang);
+  const S = Math.min(W * 0.42, H * 0.45);
+  for (const p of P) {
+    let k = Math.min(1, Math.max(0, (t - p.d) / 2.2));
+    k = 1 - (1 - k) ** 3;
+    const px = p.sx + (p.x - p.sx) * k;
+    const py = p.sy + (p.y - p.sy) * k;
+    const pz = p.sz + (p.z - p.sz) * k;
+    const rx = px * ca + pz * sa;
+    const rz = pz * ca - px * sa;
+    const ry = py * 0.96 + rz * 0.2;
+    const f = 3.6 / (3.6 - rz);
+    p.X = W / 2 + rx * S * f;
+    p.Y = H * 0.47 + (ry - 0.06) * S * f;
+    p.Z = rz;
+    p.W = p.size * S * f * 1.25;
+    p.A = k * 0.75 + 0.25;
+  }
+  P.sort((a, b) => a.Z - b.Z);
+  for (const p of P) {
+    x.globalAlpha = p.A * Math.min(1, 0.72 + p.Z * 0.35);
+    x.drawImage(p.s, p.X - p.W / 2, p.Y - p.W / 2, p.W, p.W);
+  }
+  x.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 28; i++) {
+    const p = P[(i * 397 + (t * 1.5 | 0) * 71) % P.length];
+    glint(p.X, p.Y, 3 + i % 6, Math.abs(Math.sin(t * 3 + i)) * 0.8);
+  }
+  x.globalCompositeOperation = 'source-over';
+  el.innerHTML = src.slice(0, Math.max(0, (t - 0.3) * 16 | 0)).replace(/def|return/g, '<b>$&</b>') + '▏';
+  requestAnimationFrame(frame);
+}
+
+// ===== 3-р нүүр: 9 ширхэг Polaroid зураг (04 нэмсэн, 07 хассан) =====
+const photos = [
+  { file: 'image_01.jpeg', cap: 'Бидний дурсамж #1' },
+  { file: 'image_02.jpeg', cap: 'Инээмсэглэлээр дүүрэн мөч' },
+  { file: 'image_03.jpeg', cap: 'Хамтдаа байсан өдөр' },
+  { file: 'image_04.jpeg', cap: 'Хамтдаа инээсэн мөч' },
+  { file: 'image_05.jpeg', cap: 'Нандин агшин' },
+  { file: 'image_06.jpeg', cap: 'Хамтын аялал, инээд' },
+  { file: 'image_08.jpeg', cap: 'Дэлгэрдалай ❤️' },
+  { file: 'image_09.jpeg', cap: '3 жилийн гэгээн дурсамж' },
+  { file: 'image_10.jpeg', cap: 'Үргэлж хамтдаа' }
+];
+
+const grid = document.getElementById('polaroidGrid');
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbCap = document.getElementById('lbCap');
+let lbIndex = 0;
+
+function openLightbox(idx) {
+  lbIndex = (idx + photos.length) % photos.length;
+  lbImg.src = photos[lbIndex].file;
+  lbImg.alt = photos[lbIndex].cap;
+  lbCap.textContent = photos[lbIndex].cap;
+  lightbox.classList.add('open');
+}
+
+photos.forEach((item, idx) => {
+  const fig = document.createElement('figure');
+  fig.className = 'polaroid';
+  fig.innerHTML =
+    '<div class="tape" aria-hidden="true"></div>' +
+    '<div class="photo-frame"></div>' +
+    '<figcaption class="polaroid-caption">' + item.cap + '</figcaption>';
+
+  const frameBox = fig.querySelector('.photo-frame');
+  const fallback = document.createElement('div');
+  fallback.className = 'ph-missing';
+  fallback.innerHTML = '📸<br>' + item.file;
+  frameBox.appendChild(fallback);
+
+  const img = new Image();
+  img.alt = item.cap;
+  img.onload = () => {
+    fallback.remove();
+    frameBox.appendChild(img);
+  };
+  img.src = item.file;
+
+  fig.addEventListener('click', () => openLightbox(idx));
+  grid.appendChild(fig);
+});
+
+document.getElementById('lbClose').addEventListener('click', () => lightbox.classList.remove('open'));
+document.getElementById('lbPrev').addEventListener('click', () => openLightbox(lbIndex - 1));
+document.getElementById('lbNext').addEventListener('click', () => openLightbox(lbIndex + 1));
+lightbox.addEventListener('click', (e) => {
+  if (e.target === lightbox) lightbox.classList.remove('open');
+});
+
+// ===== 2-р ба 3-р нүүр хооронд шилжих =====
+function spawnHeart() {
+  const h = document.createElement('span');
+  h.className = 'fh';
+  h.textContent = Math.random() > 0.35 ? '❤️' : '💗';
+  h.style.left = Math.random() * 100 + 'vw';
+  h.style.animationDuration = (5 + Math.random() * 4) + 's';
+  heartsLayer.appendChild(h);
+  setTimeout(() => h.remove(), 9500);
+}
+
+function openMemoryPage() {
+  p1.classList.remove('open');
+  p2.classList.add('open');
+  globalMusicBtn.classList.add('hidden');
+  p2.scrollTop = 0;
+  tryPlayMusic();
+  if (!heartTimer) {
+    spawnHeart();
+    heartTimer = setInterval(spawnHeart, 900);
+  }
+}
+
+function backToRose() {
+  p2.classList.remove('open');
+  p1.classList.add('open');
+  globalMusicBtn.classList.remove('hidden');
+  if (heartTimer) {
+    clearInterval(heartTimer);
+    heartTimer = null;
+  }
+}
+
+p1.addEventListener('click', openMemoryPage);
+document.getElementById('backBtn').addEventListener('click', backToRose);
+document.getElementById('backBottomBtn').addEventListener('click', backToRose);
+
+function toggleMusic(e) {
+  if (e) e.stopPropagation();
+  if (song.paused) {
+    tryPlayMusic();
+  } else {
+    song.pause();
+    musicOn = false;
+    updateMusicBtn();
+  }
+}
+
+musicBtn.addEventListener('click', toggleMusic);
+globalMusicBtn.addEventListener('click', toggleMusic);
+
+// 1-р нүүр нээгдэхэд шууд тоглуулахыг оролдоно
+tryPlayMusic();
+
+// Хэрэв хөтөч дууг автоматаар хаасан бол анхны даралт/бичих үед шууд тоглоно
+function unlockAudioOnce(e) {
+  if (e && e.target && (e.target === globalMusicBtn || e.target === musicBtn)) {
+    return;
+  }
+  if (song.paused && !musicOn) {
+    tryPlayMusic();
+  }
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
+    document.removeEventListener(ev, unlockAudioOnce)
+  );
+}
+['pointerdown', 'keydown', 'touchstart'].forEach(ev =>
+  document.addEventListener(ev, unlockAudioOnce, { once: true })
+);
+
+updateMusicBtn();
+</script>
+</body>
+</html>
